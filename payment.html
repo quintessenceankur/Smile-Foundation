@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smile Foundation – Payment</title>
+  <link rel="stylesheet" href="donate.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo-link">
+        <img src="logo.png" alt="Smile Foundation Logo" class="logo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="volunteer.html">Volunteer</a></li>
+        <li><a href="index.html#actions">Be a Member</a></li>
+        <li><a href="index.html#events">Events</a></li>
+        <li><a href="index.html#members">Members</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="team.html">Our Team</a></li>
+        <li><a href="index.html#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container pay-container">
+      <h2>Choose How to Complete Your Donation</h2>
+      <div id="amount-display">
+        <label>Your Donation Amount:</label>
+        <div class="amount-display-box">
+          <span>₹</span><span id="donation-amount-field">--</span>
+        </div>
+      </div>
+  
+      <div class="payment-methods-tab">
+        <button class="pm-button active" data-method="cards">Card</button>
+        <button class="pm-button" data-method="upi">UPI</button>
+        <button class="pm-button" data-method="netbanking">Net Banking</button>
+        <button class="pm-button" data-method="banktransfer">NEFT/IMPS</button>
+      </div>
+  
+      <div class="payment-method-content" id="cards-section">
+        <h3>Pay with Card</h3>
+        <form class="card-form">
+          <input type="text" placeholder="Card Number" maxlength="19" required>
+          <input type="text" placeholder="Cardholder Name" required>
+          <div class="card-small-fields">
+            <input type="text" placeholder="MM/YY" maxlength="5" required>
+            <input type="text" placeholder="CVC" maxlength="4" required>
+          </div>
+          <button type="submit" class="pm-action-btn">Pay Now</button>
+        </form>
+      </div>
+  
+      <div class="payment-method-content" id="upi-section" style="display:none">
+        <h3>Pay with UPI</h3>
+        <div class="upi-qr-box">
+          <img id="upi-qr-img" src="qr.jpeg" alt="Donate via UPI QR Code">
+        </div>
+        <div class="upi-id-row">
+          <span id="upi-id">smile.foundation@okhdfcbank</span>
+          <button class="pm-action-btn pm-small-btn" id="copy-upi-btn">Copy UPI ID</button>
+        </div>
+        <button class="pm-action-btn show-dyn-qr-btn">Generate Dynamic QR for This Amount</button>
+        <!-- Modal for QR code -->
+        <div id="qr-modal" class="modal" style="display:none;">
+          <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Scan & Pay ₹<span id="qr-amt"></span></h3>
+            <img id="dynamic-qr-image" src="" alt="UPI QR code" style="width:200px;height:200px;">
+            <p>This QR will prompt payment for your exact amount.</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="payment-method-content" id="netbanking-section" style="display:none">
+        <h3>Net Banking</h3>
+        <p>Click the button below to proceed via our secure payment gateway.</p>
+        <button class="pm-action-btn">Proceed to Net Banking</button>
+      </div>
+  
+      <div class="payment-method-content" id="banktransfer-section" style="display:none">
+        <h3>Bank Transfer (NEFT/IMPS)</h3>
+        <div class="bank-details">
+          <p><strong>Account Name:</strong> Smile Foundation</p>
+          <p><strong>Account Number:</strong> 123456789012</p>
+          <p><strong>IFSC Code:</strong> HDFC0001234</p>
+          <p><strong>Bank:</strong> HDFC Bank, Delhi</p>
+        </div>
+        <p class="after-transfer-msg">After payment, please email your transaction details to support@smilefoundation.org</p>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <img src="logo.png" alt="Smile Foundation Logo" class="footer-logo">
+    <p>&copy; 2025 Smile Foundation. All Rights Reserved. (Official Government Initiative)</p>
+    <div class="social-links">
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+  
+  <script>
+    // Dynamically display amount from URL
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('donation-amount-field').textContent = params.get('amount') || '--';
+
+    // Tab switching
+    const tabs = document.querySelectorAll('.pm-button');
+    const sections = {
+      cards: document.getElementById('cards-section'),
+      upi: document.getElementById('upi-section'),
+      netbanking: document.getElementById('netbanking-section'),
+      banktransfer: document.getElementById('banktransfer-section')
+    };
+    tabs.forEach(tab => {
+      tab.onclick = () => {
+        tabs.forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+        Object.keys(sections).forEach(k=>sections[k].style.display='none');
+        sections[tab.dataset.method].style.display='block';
+      };
+    });
+
+    // Copy UPI ID
+    document.getElementById('copy-upi-btn').onclick = function() {
+      navigator.clipboard.writeText('smile.foundation@okhdfcbank');
+      this.textContent = "Copied!";
+      setTimeout(()=>{this.textContent = "Copy UPI ID";},1200);
+    };
+
+    // Dynamic QR modal
+    document.querySelector('.show-dyn-qr-btn').onclick = function() {
+      // Generate dynamic QR with amount
+      var amount = params.get('amount') || 0;
+      var upiID = 'smile.foundation@okhdfcbank';
+      var name = 'Smile Foundation';
+      var upiLink = `upi://pay?pa=${upiID}&pn=${encodeURIComponent(name)}&am=${amount}&cu=INR`;
+      var qrURL = `https://api.qrserver.com/v1/create-qr-code/?data=${encodeURIComponent(upiLink)}&size=200x200`;
+      document.getElementById('qr-amt').textContent = amount;
+      document.getElementById('dynamic-qr-image').src = qrURL;
+      document.getElementById('qr-modal').style.display = 'flex';
+    };
+    document.querySelector('.close-btn').onclick = function() {
+      document.getElementById('qr-modal').style.display = 'none';
+    };
+    window.onclick = function(event) {
+      if(event.target === document.getElementById('qr-modal')) {
+        document.getElementById('qr-modal').style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>

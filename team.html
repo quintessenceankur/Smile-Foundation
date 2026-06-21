@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - Smile Foundation</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Smile Foundation Logo" class="logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="volunteer.html">Volunteer</a></li>
+                <li><a href="index.html#actions">Be a Member</a></li>
+                <li><a href="index.html#events">Events</a></li>
+                <li><a href="index.html#members">Members</a></li>
+                <li><a href="index.html#contact">Contact Us</a></li>
+                 <li><a href="about.html">About Us</a></li>
+            </ul>
+            <a href="donate.html" class="cta-button donate-button">Donate Now</a>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="team-hero">
+            <div class="hero-content">
+                <h1>The Heart of Our Foundation</h1>
+                <p>Meet the dedicated individuals who make our mission possible.</p>
+            </div>
+        </section>
+
+        <section id="team-filters" class="container">
+            <h2>Filter by Department</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Show All</button>
+                <button class="filter-btn" data-filter="management">Management</button>
+                <button class="filter-btn" data-filter="health">Health Team</button>
+                <button class="filter-btn" data-filter="education">Education Team</button>
+                <button class="filter-btn" data-filter="outreach">Outreach</button>
+            </div>
+        </section>
+
+        <section id="team-grid-container" class="container">
+            <div class="member-grid-interactive">
+                
+                <div class="member-card-interactive" data-category="management">
+                    <img src="member1.jpg" alt="Member Photo">
+                    <h4>Priya Sharma</h4>
+                    <p class="member-role">Founder & Director</p>
+                    <div class="member-bio-hidden">
+                        <p>Priya started Smile Foundation with a vision to create lasting change. With 10 years of experience in social work, she leads our team with passion and dedication.</p>
+                        <p>Follow on: <a href="#">LinkedIn</a></p>
+                    </div>
+                </div>
+
+                <div class="member-card-interactive" data-category="health">
+                    <img src="member-health-1.jpg" alt="Member Photo">
+                    <h4>Dr. Rohan Gupta</h4>
+                    <p class="member-role">Head of Health</p>
+                    <div class="member-bio-hidden">
+                        <p>Dr. Gupta oversees all our medical camps and health initiatives. He is a certified pediatrician with a passion for public health.</p>
+                        <p>Follow on: <a href="#">LinkedIn</a></p>
+                    </div>
+                </div>
+
+                <div class="member-card-interactive" data-category="education">
+                    <img src="member-edu-1.jpg" alt="Member Photo">
+                    <h4>Anjali Singh</h4>
+                    <p class="member-role">Education Lead</p>
+                    <div class="member-bio-hidden">
+                        <p>Anjali designs and implements our 'Project Pathshala'. She believes every child deserves access to quality education.</p>
+                        <p>Follow on: <a href="#">LinkedIn</a></p>
+                    </div>
+                </div>
+                
+                <div class="member-card-interactive" data-category="outreach">
+                    <img src="member-outreach-1.jpg" alt="Member Photo">
+                    <h4>Vikram Rathore</h4>
+                    <p class="member-role">Volunteer Coordinator</p>
+                    <div class="member-bio-hidden">
+                        <p>Vikram is the bridge between our foundation and our amazing volunteers. He manages recruitment, training, and event logistics.</p>
+                        <p>Follow on: <a href="#">LinkedIn</a></p>
+                    </div>
+                </div>
+                
+                <div class="member-card-interactive" data-category="management">
+                    <img src="HEAD.jpeg" alt="Member Photo">
+                    <h4>Debmalya Kundu</h4>
+                    <p class="member-role">Finance Head</p>
+                    <div class="member-bio-hidden">
+                        <p>Sameer ensures every donation is used efficiently and transparently. He manages our budgets and financial reporting.</p>
+                        <p>Follow on: <a href="#">LinkedIn</a></p>
+                    </div>
+                </div>
+
+                </div>
+        </section>
+    </main>
+
+    <div id="member-modal" class="modal-backdrop">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <img id="modal-img" src="" alt="Member Photo">
+            <h2 id="modal-name"></h2>
+            <h4 id="modal-role"></h4>
+            <div id="modal-bio"></div>
+        </div>
+    </div>
+
+    <footer>
+        <img src="logo.png" alt="Smile Foundation Logo" class="footer-logo">
+        <p>&copy; 2025 Smile Foundation. All Rights Reserved. (Official Government Initiative)</p>
+        <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="team.js"></script>
+
+</body>
+</html>

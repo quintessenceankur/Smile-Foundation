@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- Global Admin Styles --- */
+:root {
+    --primary-yellow: #FEE200;
+    --dark-text: #333;
+    --light-grey-bg: #F4F6F8;
+    --white: #FFFFFF;
+    --blue: #007bff;
+    --red: #dc3545;
+    --green: #28a745;
+    --grey: #6c757d;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-dark: rgba(0, 0, 0, 0.2);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    /* Main website ka gradient background */
+    background: linear-gradient(to bottom, var(--white) 0%, #FFFDE7 100%);
+    color: var(--dark-text);
+}
+
+/* --- 3D Particle Background --- */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* --- 3D Tilt Card (Copied from main site) --- */
+.tilt-card {
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--shadow-light);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    will-change: transform;
+}
+.tilt-card:hover { /* Fallback hover */
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px var(--shadow-dark);
+}
+
+/* --- Login Page --- */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+}
+.login-card {
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    z-index: 1; /* Taaki particle ke upar rahe */
+}
+.admin-logo {
+    height: 80px;
+    margin-bottom: 20px;
+}
+.login-card h2 {
+    color: var(--dark-text);
+}
+
+/* --- Dashboard Layout --- */
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+.admin-sidebar {
+    width: 260px;
+    background: #232d3b;
+    color: var(--white);
+    flex-shrink: 0;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+.sidebar-header {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #444;
+}
+.admin-logo-small {
+    height: 40px;
+    filter: brightness(0) invert(1);
+}
+.sidebar-header span {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+}
+.nav-link {
+    text-decoration: none;
+    color: #ccc;
+    padding: 15px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+.nav-link.active {
+    background: var(--primary-yellow);
+    color: var(--dark-text);
+    border-left: 4px solid var(--white);
+    padding-left: 16px;
+}
+.nav-link.logout {
+    margin-top: 40px;
+    border-top: 1px solid #444;
+}
+
+.admin-content {
+    flex-grow: 1;
+    padding: 30px;
+    /* Transparent BG taaki body ka gradient dikhe */
+    background: transparent; 
+}
+
+/* --- Page & Card Styles --- */
+.admin-page {
+    display: none;
+}
+.admin-page.active {
+    display: block;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: var(--dark-text);
+    margin-top: 0;
+}
+
+.admin-card {
+    padding: 25px;
+    margin-bottom: 30px;
+}
+.admin-card h2 {
+    margin-top: 0;
+    border-bottom: 2px solid var(--primary-yellow);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.stat-card {
+    background: var(--white);
+    color: var(--dark-text);
+    padding: 20px;
+    border-left: 5px solid var(--primary-yellow);
+}
+.stat-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 10px 0 0 0;
+}
+
+/* --- Form Styles --- */
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.form-control {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-yellow);
+    box-shadow: 0 0 10px rgba(254, 226, 0, 0.5);
+}
+
+/* --- Button Styles --- */
+.btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.btn-primary {
+    background-color: var(--primary-yellow);
+    color: var(--dark-text);
+}
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(254, 226, 0, 0.4);
+}
+.btn-danger {
+    background-color: var(--red);
+    color: var(--white);
+}
+.btn-success {
+    background-color: var(--green);
+    color: var(--white);
+}
+.btn-secondary {
+    background-color: var(--grey);
+    color: var(--white);
+}
+
+.card-form {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+/* --- Table Styles --- */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+.admin-table th, .admin-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+.admin-table th {
+    background-color: var(--light-grey-bg);
+    font-weight: 600;
+}
+.admin-table td .btn {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    margin-right: 5px;
+}
+.status-pending {
+    background-color: #fff8e1;
+    color: #f57f17;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Tabs */
+.filter-tabs {
+    margin-bottom: 20px;
+}
+.tab-link {
+    padding: 8px 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    background: #eee;
+    color: #555;
+    cursor: pointer;
+    border-radius: 20px;
+    margin-right: 10px;
+}
+.tab-link.active {
+    background: var(--primary-yellow);
+    color: var(--dark-text);
+}

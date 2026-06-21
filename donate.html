@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - Smile Foundation</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Smile Foundation Logo" class="logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="volunteer.html">Volunteer</a></li>
+                <li><a href="index.html#actions">Be a Member</a></li>
+                <li><a href="index.html#events">Events</a></li>
+                <li><a href="index.html#members">Members</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="team.html">Our Team</a></li>
+                <li><a href="index.html#contact">Contact Us</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="donate-hero">
+            <div class="hero-content">
+                <h1>Change a Life Today.</h1>
+                <p>Your contribution has the power to bring hope and lasting smiles.</p>
+            </div>
+        </section>
+
+        <section id="impact-selector" class="container">
+            <h2>See Your Impact</h2>
+            <p>Choose an amount or enter your own below. See what your donation can do.</p>
+            
+            <div class="impact-buttons">
+                <button class="impact-btn" data-amount="250">
+                    <strong>₹250</strong>
+                    <span>Sponsor Meals</span>
+                </button>
+                <button class="impact-btn" data-amount="750">
+                    <strong>₹750</strong>
+                    <span>Provide Books</span>
+                </button>
+                <button class="impact-btn" data-amount="2000">
+                    <strong>₹2000</strong>
+                    <span>Fund Health Camp</span>
+                </button>
+            </div>
+
+          <div class="amount-box">
+    <label for="donation-amount">Enter Your Donation Amount</label>
+    <div class="amount-input">
+        <span>₹</span>
+        <input type="number" id="donation-amount" placeholder="500" value="500" min="1">
+    </div>
+
+    <div id="proceed-btn" class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Proceed</button>
+</div>
+
+<!-- Modal for Custom QR, hidden by default -->
+<div id="qr-modal-backdrop" class="qr-modal-backdrop">
+  <div class="qr-modal-content">
+    <span class="qr-modal-close">&times;</span>
+    <h3>Scan & Pay: ₹<span id="qr-amt">500</span></h3>
+    <img id="dynamic-qr-image" src="qr.jpeg" alt="UPI QR code" />
+    <div class="timer-box">Expires in: <span id="qr-timer">300</span> sec</div>
+    <div class="status-msg" id="status-msg">Waiting for payment...</div>
+  </div>
+</div>
+            
+        </section>
+
+        <section id="payment-options" class="container">
+            <h2>Choose Your Way to Give</h2>
+            <div class="payment-grid">
+                
+                <div class="payment-card tilt-card">
+                    <h3>Scan & Pay (UPI)</h3>
+                    <p>Use any UPI app like Google Pay, PhonePe, or Paytm.</p>
+                    <img src="qr.jpeg" alt="Smile Foundation QR Code" class="qr-code">
+                </div>
+
+                <div class="payment-card tilt-card">
+                    <h3>Manual Transfer</h3>
+                    
+                    <label>Official UPI ID</label>
+                    <div class="copy-box">
+                        <span id="upi-id">smile.foundation@okhdfcbank</span>
+                        <button id="copy-upi-btn">Copy</button>
+                    </div>
+
+                    <div class="bank-details">
+                        <h4>For Bank Transfer (NEFT/IMPS)</h4>
+                        <p><strong>Account Name:</strong> Smile Foundation</p>
+                        <p><strong>Account Number:</strong> 123456789012</p>
+                        <p><strong>IFSC Code:</strong> HDFC0001234</p>
+                        <p><strong>Bank:</strong> HDFC Bank, Delhi</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer>
+        <img src="logo.png" alt="Smile Foundation Logo" class="footer-logo">
+        <p>&copy; 2025 Smile Foundation. All Rights Reserved. (Official Government Initiative)</p>
+        <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    
+    <script src="script.js"></script>
+
+    <script src="donate.js"></script>
+
+</body>
+</html>

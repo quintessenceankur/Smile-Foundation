@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smile Foundation</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="logo.png" alt="Logo" class="admin-logo-small">
+                <span>Smile Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-page="page-dashboard">Dashboard</a>
+                <a href="#" class="nav-link" data-page="page-homepage">Homepage</a>
+                <a href="#" class="nav-link" data-page="page-volunteers">Volunteers</a>
+                <a href="#" class="nav-link" data-page="page-team">Team</a>
+                <a href="#" class="nav-link" data-page="page-about">About Page</a>
+                <a href="#" class="nav-link" data-page="page-donate">Donate Page</a>
+                <a href="admin-login.html" class="nav-link logout">Logout</a>
+            </nav>
+        </aside>
+
+        <main class="admin-content">
+            
+            <section id="page-dashboard" class="admin-page active">
+                <h1>Welcome, Admin!</h1>
+                <p>Select a section from the left to manage your website content.</p>
+                <div class="stats-grid">
+                    <div class="stat-card tilt-card">
+                        <h3>New Enquiries</h3>
+                        <p class="stat-number">5</p>
+                    </div>
+                    <div class="stat-card tilt-card">
+                        <h3>New Volunteers</h3>
+                        <p class="stat-number">3</p>
+                    </div>
+                    <div class="stat-card tilt-card">
+                        <h3>Total Team Members</h3>
+                        <p class="stat-number">12</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-homepage" class="admin-page">
+                <h1>Manage Homepage</h1>
+                
+                <div class="admin-card tilt-card">
+                    <h2>Hero Slideshow</h2>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>hero-slide1.jpg</td>
+                                <td><button class="btn btn-danger">Delete</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <form class="card-form">
+                        <label>Add New Slide:</label>
+                        <input type="file" class="form-control">
+                        <button type="submit" class="btn btn-primary">Upload</button>
+                    </form>
+                </div>
+
+                <div class="admin-card tilt-card">
+                    <h2>Manage Events (Upcoming & Past)</h2>
+                    <table class="admin-table">
+                        </table>
+                    <form class="card-form">
+                        <h3>Add New Event</h3>
+                        <div class="form-group">
+                            <label>Event Name</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Event Date</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Image</label>
+                            <input type="file" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Event Type</label>
+                            <select class="form-control">
+                                <option value="upcoming">Upcoming</option>
+                                <option value="past">Past</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Event</button>
+                    </form>
+                </div>
+                
+                <div class="admin-card tilt-card">
+                    <h2>"Get in Touch" Submissions</h2>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Name</th>
+                                <th>Number</th>
+                                <th>Location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2025-10-26 10:30 AM</td>
+                                <td>Rohan Sharma</td>
+                                <td>98XXXXXX01</td>
+                                <td>Delhi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="page-volunteers" class="admin-page">
+                <h1>Manage Volunteers</h1>
+                
+                <div class="admin-card tilt-card">
+                    <h2>Volunteer Applications</h2>
+                    <div class="filter-tabs">
+                        <button class="tab-link active">Pending (3)</button>
+                        <button class="tab-link">Approved (10)</button>
+                        <button class="tab-link">Rejected (2)</button>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2025-10-25</td>
+                                <td>Priya Gupta</td>
+                                <td><span class="status-pending">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-secondary">View</button>
+                                    <button class="btn btn-success">Approve</button>
+                                    <button class="btn btn-danger">Reject</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="admin-card tilt-card">
+                    <h2>Code of Conduct Rules</h2>
+                    <table class="admin-table">
+                        <tbody>
+                            <tr>
+                                <td>Rule 1: Be respectful.</td>
+                                <td>
+                                    <button class="btn btn-secondary">Edit</button>
+                                    <button class="btn btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <form class="card-form">
+                        <label>Add New Rule:</label>
+                        <input type="text" class="form-control">
+                        <button type="submit" class="btn btn-primary">Add Rule</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="page-team" class="admin-page">
+                <h1>Manage Team</h1>
+                <div class="admin-card tilt-card">
+                    <h2>Team Members</h2>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Department</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Priya Sharma</td>
+                                <td>Founder & Director</td>
+                                <td>Management</td>
+                                <td>
+                                    <button class="btn btn-secondary">Edit</button>
+                                    <button class="btn btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <form class="card-form">
+                        <h3>Add/Edit Member</h3>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Role / Position</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <select class="form-control">
+                                <option value="management">Management</option>
+                                <option value="health">Health Team</option>
+                                <option value="education">Education Team</option>
+                                <option value="outreach">Outreach</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Pop-up Bio</label>
+                            <textarea class="form-control"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>LinkedIn URL</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Profile Photo</label>
+                            <input type="file" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Member</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="page-about" class="admin-page">
+                <h1>Manage About Page</h1>
+                
+                <div class="admin-card tilt-card">
+                    <h2>"The Spark" Section</h2>
+                    <form class="card-form">
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea class="form-control" rows="5"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Current Image: founder-photo.jpg</label>
+                            <input type="file" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Spark</button>
+                    </form>
+                </div>
+
+                <div class="admin-card tilt-card">
+                    <h2>"Our Journey" Timeline</h2>
+                    <table class="admin-table">
+                        </table>
+                    <form class="card-form">
+                        <h3>Add New Journey Item</h3>
+                        <div class="form-group"><label>Date (e.g., Winter 2023)</label><input type="text" class="form-control"></div>
+                        <div class="form-group"><label>Title</label><input type="text" class="form-control"></div>
+                        <div class="form-group"><label>Description</label><textarea class="form-control"></textarea></div>
+                        <div class="form-group"><label>Image</label><input type="file" class="form-control"></div>
+                        <button type="submit" class="btn btn-primary">Add Item</button>
+                    </form>
+                </div>
+
+                <div class="admin-card tilt-card">
+                    <h2>"Impact" Numbers</h2>
+                    <form class="card-form">
+                        <div class="form-group"><label>Meals Served</label><input type="number" class="form-control"></div>
+                        <div class="form-group"><label>Volunteers Joined</label><input type="number" class="form-control"></div>
+                        <div class="form-group"><label>Events Organised</label><input type="number" class="form-control"></div>
+                        <div class="form-group"><label>Lives Touched</label><input type="number" class="form-control"></div>
+                        <button type="submit" class="btn btn-primary">Update Numbers</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="page-donate" class="admin-page">
+                <h1>Manage Donate Page</h1>
+                <div class="admin-card tilt-card">
+                    <h2>Payment Details</h2>
+                    <form class="card-form">
+                        <div class="form-group">
+                            <label>Official UPI ID</label>
+                            <input type="text" class="form-control" value="smile.foundation@okhdfcbank">
+                        </div>
+                        <div class="form-group">
+                            <label>Account Name</label>
+                            <input type="text" class="form-control" value="Smile Foundation">
+                        </div>
+                        <div class="form-group">
+                            <label>Account Number</label>
+                            <input type="text" class="form-control" value="123456789012">
+                        </div>
+                        <div class="form-group">
+                            <label>IFSC Code</label>
+                            <input type="text" class="form-control" value="HDFC0001234">
+                        </div>
+                        <div class="form-group">
+                            <label>Bank Name</label>
+                            <input type="text" class="form-control" value="HDFC Bank, Delhi">
+                        </div>
+                        <div class="form-group">
+                            <label>Static QR Code Image (qr.jpeg)</label>
+                            <input type="file" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Details</button>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

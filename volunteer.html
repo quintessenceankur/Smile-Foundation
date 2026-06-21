@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Registration - Smile Foundation</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Smile Foundation Logo" class="logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="team.html">Our Team</a></li>
+                <li><a href="index.html#events">Events</a></li>
+                <li><a href="#actions">Be a Member</a></li>
+                <li><a href="index.html#members">Members</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="index.html#contact">Contact Us</a></li>
+            </ul>
+            <a href="donate.html" class="cta-button donate-button">Donate Now</a>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="volunteer-hero">
+            <div class="hero-content">
+                <h1>Join the Force for Good.</h1>
+                <p>Become a part of a team dedicated to making a real difference.</p>
+            </div>
+        </section>
+
+        <section id="volunteer-form-container" class="container">
+            <div class="progress-bar">
+                <div class="progress-step active" data-title="Start">1</div>
+                <div class="progress-step" data-title="Rules">2</div>
+                <div class="progress-step" data-title="Details">3</div>
+                <div class="progress-step" data-title="Submit">4</div>
+            </div>
+            
+            <form id="reg-form">
+                
+                <div class="form-step active">
+                    <h2>Welcome, Future Volunteer!</h2>
+                    <p>Thank you for considering joining the Smile Foundation. This application is the first step. Please be honest and thorough. Let's begin!</p>
+                    <div class="form-buttons">
+                        <button type="button" class="btn-next">Start Application</button>
+                    </div>
+                </div>
+                
+                <div class="form-step">
+                    <h2>Our Code of Conduct</h2>
+                    <p>Please read our rules and warnings carefully. Your agreement is mandatory.</p>
+                    <div class="rules-box">
+                        <h4>Volunteer Rules & Guidelines</h4>
+                        <ul>
+                            <li><strong>Respect:** Treat all beneficiaries, staff, and fellow volunteers with respect and dignity, regardless of background.</li>
+                            <li><strong>Commitment:** Fulfill your scheduled commitments. If you cannot attend, notify your coordinator at least 24 hours in advance.</li>
+                            <li><strong>Confidentiality:** All personal information about beneficiaries is strictly confidential. Do not share photos or stories without explicit consent.</li>
+                            <li><strong>Attire:** Wear appropriate, modest attire (or provided T-shirt) during all official events.</li>
+                            <li><strong>Professionalism:** Maintain a positive, professional attitude. You are a representative of the Smile Foundation.</li>
+                        </ul>
+                        
+                        <h4>Warnings & Disciplinary Action</h4>
+                        <ul>
+                            <li><strong>Zero Tolerance:** We have a zero-tolerance policy for harassment, discrimination, or any form of abuse.</li>
+                            <li><strong>Confidentiality Breach:** Any breach of beneficiary confidentiality will result in immediate termination of your volunteer status.</li>
+                            <li><strong>No-Shows:** Repeated failure to attend scheduled shifts without notice may lead to dismissal.</li>
+                        </ul>
+                    </div>
+                    <div class="form-group agreement-box">
+                        <input type="checkbox" id="agree-rules" name="agree-rules">
+                        <label for="agree-rules">I have read, understood, and agree to all the rules and warnings listed above.</label>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="button" class="btn-prev">Previous</button>
+                        <button type="button" class="btn-next" id="btn-step-2" disabled>I Agree, Next</button>
+                    </div>
+                </div>
+
+                <div class="form-step">
+                    <h2>Tell Us About Yourself</h2>
+                    <p>This information helps us understand your strengths and find the best fit for you.</p>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name" name="full-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="address">Full Address (City, State)</label>
+                            <input type="text" id="address" name="address" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="question-why">Why do you want to volunteer for Smile Foundation?</label>
+                            <textarea id="question-why" name="question-why" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="question-experience">Do you have any previous volunteer experience? (If yes, please describe)</label>
+                            <textarea id="question-experience" name="question-experience" rows="4"></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="availability">When are you available? (Select all that apply)</label>
+                            <select id="availability" name="availability" multiple required>
+                                <option value="weekdays-am">Weekday Mornings</option>
+                                <option value="weekdays-pm">Weekday Afternoons</option>
+                                <option value="weekends">Weekends</option>
+                                <option value="events">Specific Events Only</option>
+                            </select>
+                            <small>Hold Ctrl (or Cmd on Mac) to select multiple options.</small>
+                        </div>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="button" class="btn-prev">Previous</button>
+                        <button type="submit" class="btn-next">Review & Submit</button>
+                    </div>
+                </div>
+
+                <div class="form-step">
+                    <h2>Application Received!</h2>
+                    <p>Thank you for taking the time to apply. Your commitment to our cause is inspiring. A member of our volunteer coordination team will review your application and contact you within 5-7 business days to discuss the next steps.</p>
+                    <p>We look forward to the possibility of working with you!</p>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <img src="logo.png" alt="Smile Foundation Logo" class="footer-logo">
+        <p>&copy; 2025 Smile Foundation. All Rights Reserved. (Official Government Initiative)</p>
+        <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="volunteer.js"></script>
+
+</body>
+</html>
